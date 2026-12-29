@@ -1,0 +1,10 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow:
+    when:
+      visible: "Usernames"
+    commands:
+      - tapOn: "bod@example.com"
+      - tapOn:
+          text: "Login"
+          index: 1

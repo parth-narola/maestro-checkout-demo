@@ -1,0 +1,16 @@
+appId: com.saucelabs.mydemoapp.android
+name: Locked-out user cannot log in
+tags:
+  - login
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Products"
+    timeout: 45000
+- tapOn: "View menu"
+- tapOn: "Log In"
+- tapOn: "alice@example.com (locked out)"
+- tapOn:
+    text: "Login"
+    index: 1
+- assertVisible: "Sorry this user has been locked out."

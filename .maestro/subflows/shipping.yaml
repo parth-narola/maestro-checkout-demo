@@ -1,0 +1,27 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- extendedWaitUntil:
+    visible: "Enter a shipping address"
+    timeout: 10000
+- tapOn: {id: "com.saucelabs.mydemoapp.android:id/fullNameET"}
+- inputText: "Jordan Lee"
+- hideKeyboard
+- tapOn: {id: "com.saucelabs.mydemoapp.android:id/address1ET"}
+- inputText: "12 Demo Street"
+- hideKeyboard
+- tapOn: {id: "com.saucelabs.mydemoapp.android:id/cityET"}
+- inputText: "Springfield"
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: "com.saucelabs.mydemoapp.android:id/zipET"}
+- tapOn: {id: "com.saucelabs.mydemoapp.android:id/zipET"}
+- inputText: "12345"
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: "com.saucelabs.mydemoapp.android:id/countryET"}
+- tapOn: {id: "com.saucelabs.mydemoapp.android:id/countryET"}
+- inputText: "United States"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "To Payment"
+- tapOn: "To Payment"

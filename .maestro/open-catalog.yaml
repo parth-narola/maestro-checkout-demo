@@ -1,0 +1,11 @@
+appId: com.saucelabs.mydemoapp.android
+name: Fresh install opens the catalog
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Products"
+    timeout: 20000
+- assertVisible: "Sauce Labs Backpack"

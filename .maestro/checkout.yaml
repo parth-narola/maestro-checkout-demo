@@ -1,0 +1,20 @@
+appId: com.saucelabs.mydemoapp.android
+name: Checkout a backpack
+tags:
+  - checkout
+  - smoke
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Products"
+    timeout: 45000
+- tapOn:
+    id: "com.saucelabs.mydemoapp.android:id/productIV"
+    index: 0
+- tapOn: "Add to cart"
+- tapOn: "View cart"
+- assertVisible: "Sauce Labs Backpack"
+- tapOn: "Proceed To Checkout"
+- runFlow: subflows/login.yaml
+- runFlow: subflows/shipping.yaml
+- assertVisible: "Enter a payment method"
