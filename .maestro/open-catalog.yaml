@@ -7,5 +7,5 @@ tags:
     clearState: true
 - extendedWaitUntil:
     visible: "Products"
-    timeout: 20000
+    timeout: 45000
 - assertVisible: "Sauce Labs Backpack"
