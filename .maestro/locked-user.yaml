@@ -3,10 +3,7 @@ name: Locked-out user cannot log in
 tags:
   - login
 ---
-- launchApp
-- extendedWaitUntil:
-    visible: "Products"
-    timeout: 45000
+- runFlow: subflows/launch.yaml
 - tapOn: "View menu"
 - tapOn: "Log In"
 - tapOn: "alice@example.com (locked out)"

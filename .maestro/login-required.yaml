@@ -1,0 +1,12 @@
+appId: com.saucelabs.mydemoapp.android
+name: Login asks for a username
+tags:
+  - login
+---
+- runFlow: subflows/launch.yaml
+- tapOn: "View menu"
+- tapOn: "Log In"
+- tapOn:
+    text: "Login"
+    index: 1
+- assertVisible: "Username is required"

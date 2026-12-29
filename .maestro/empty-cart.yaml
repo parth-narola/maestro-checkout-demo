@@ -1,0 +1,15 @@
+appId: com.saucelabs.mydemoapp.android
+name: Empty cart sends you back to shopping
+tags:
+  - cart
+---
+- runFlow: subflows/launch.yaml
+- tapOn: "View cart"
+- runFlow:
+    when:
+      visible: "Remove Item"
+    commands:
+      - tapOn: "Remove Item"
+- assertVisible: "Oh no! Your cart is empty. Fill it up with swag to complete your purchase."
+- tapOn: "Go Shopping"
+- assertVisible: "Products"

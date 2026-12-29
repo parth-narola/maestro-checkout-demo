@@ -4,10 +4,7 @@ tags:
   - checkout
   - smoke
 ---
-- launchApp
-- extendedWaitUntil:
-    visible: "Products"
-    timeout: 45000
+- runFlow: subflows/launch.yaml
 - tapOn:
     id: "com.saucelabs.mydemoapp.android:id/productIV"
     index: 0

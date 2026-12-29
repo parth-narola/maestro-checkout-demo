@@ -1,0 +1,9 @@
+appId: com.saucelabs.mydemoapp.android
+name: Sort by name, Z to A
+tags:
+  - catalog
+---
+- runFlow: subflows/launch.yaml
+- tapOn: "Shows current sorting order and displays available sorting options"
+- tapOn: "Name - Descending"
+- assertVisible: "Test\\.allTheThings\\(\\) T-Shirt \\(pink\\)"

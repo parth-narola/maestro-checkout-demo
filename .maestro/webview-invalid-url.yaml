@@ -1,0 +1,14 @@
+appId: com.saucelabs.mydemoapp.android
+name: WebView rejects a non-HTTPS address
+tags:
+  - menu
+---
+- runFlow: subflows/launch.yaml
+- tapOn: "View menu"
+- tapOn: "WebView"
+- tapOn:
+    id: "com.saucelabs.mydemoapp.android:id/urlET"
+- inputText: "not a url"
+- hideKeyboard
+- tapOn: "Go To Site"
+- assertVisible: "Please provide a correct https url."

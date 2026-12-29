@@ -1,0 +1,16 @@
+appId: com.saucelabs.mydemoapp.android
+name: Reset app state clears the cart
+tags:
+  - menu
+---
+- runFlow: subflows/launch.yaml
+- tapOn:
+    id: "com.saucelabs.mydemoapp.android:id/productIV"
+    index: 0
+- tapOn: "Add to cart"
+- tapOn: "View menu"
+- tapOn: "Reset App State"
+- tapOn: "RESET APP"
+- tapOn: "OK"
+- tapOn: "View cart"
+- assertVisible: "No Items"

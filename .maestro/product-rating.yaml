@@ -1,0 +1,12 @@
+appId: com.saucelabs.mydemoapp.android
+name: Rate a product
+tags:
+  - catalog
+---
+- runFlow: subflows/launch.yaml
+- tapOn:
+    id: "com.saucelabs.mydemoapp.android:id/start5IV"
+    index: 0
+- assertVisible: "Thank you for submitting your review!"
+- tapOn: "Continue"
+- assertVisible: "Products"

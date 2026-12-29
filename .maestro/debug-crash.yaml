@@ -3,10 +3,7 @@ name: Debug menu stays open
 tags:
   - menu
 ---
-- launchApp
-- extendedWaitUntil:
-    visible: "Products"
-    timeout: 45000
+- runFlow: subflows/launch.yaml
 - tapOn: "View menu"
 - tapOn: "Crash app (debug)"
 - assertVisible: "Products"

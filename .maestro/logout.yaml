@@ -1,0 +1,17 @@
+appId: com.saucelabs.mydemoapp.android
+name: Log out after logging in
+tags:
+  - login
+---
+- runFlow: subflows/launch.yaml
+- tapOn: "View menu"
+- tapOn: "Log In"
+- runFlow: subflows/login.yaml
+- tapOn: "View menu"
+- tapOn: "Log Out"
+- runFlow:
+    when:
+      visible: "LOGOUT"
+    commands:
+      - tapOn: "LOGOUT"
+- assertVisible: "Usernames"
