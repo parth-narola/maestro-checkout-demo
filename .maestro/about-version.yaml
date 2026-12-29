@@ -6,4 +6,4 @@ tags:
 - runFlow: subflows/launch.yaml
 - tapOn: "View menu"
 - tapOn: "About"
-- assertVisible: "V.2.3.0-build 27"
+- assertVisible: "V.2.4.0-build 30"
