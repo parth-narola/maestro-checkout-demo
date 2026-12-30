@@ -14,4 +14,4 @@ tags:
 - runFlow:
     label: Check the app version
     commands:
-    - assertVisible: V.2.4.0-build 30
+    - assertVisible: V.2.3.0-build 27
