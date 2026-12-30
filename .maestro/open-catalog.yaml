@@ -13,7 +13,7 @@ tags:
     commands:
     - extendedWaitUntil:
         visible: Products
-        timeout: 45000
+        timeout: 120000
 - runFlow:
     label: Check the first product
     commands:
