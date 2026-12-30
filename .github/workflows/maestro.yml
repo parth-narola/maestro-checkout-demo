@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      tags:
+        description: Only run flows with these tags (for example smoke)
+        required: false
+        default: ''
 
 jobs:
   android:
@@ -14,7 +19,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [33, 34]
+        include:
+          - api: 33
+            shard: 1
+          - api: 34
+            shard: 2
     steps:
       - uses: actions/checkout@v4
 
@@ -47,6 +56,8 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         env:
           TESTDINO_TOKEN: ${{ secrets.TESTDINO_TOKEN }}
+          TESTDINO_CI_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          TESTDINO_SHARD: ${{ matrix.shard }}/2
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
@@ -55,4 +66,20 @@ jobs:
           disable-animations: true
           script: |
             adb install -r app.apk
-            npx --yes @testdino/maestro test .maestro --retries 2
+            adb shell monkey -p com.saucelabs.mydemoapp.android -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb exec-out screencap -p > launch-android-${{ matrix.api }}.png
+            adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml launch-android-${{ matrix.api }}.xml || true
+            adb shell am force-stop com.saucelabs.mydemoapp.android
+            npx --yes @testdino/maestro test .maestro --retries 2 ${{ github.event_name == 'workflow_dispatch' && inputs.tags != '' && format('--include-tags {0}', inputs.tags) || '' }}
+
+      - name: Keep the launch screen and Maestro's failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-android-${{ matrix.api }}
+          path: |
+            launch-android-*
+            ~/.maestro/tests/
+          if-no-files-found: ignore
+          retention-days: 7

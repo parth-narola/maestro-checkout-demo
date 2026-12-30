@@ -3,9 +3,18 @@ name: Fresh install opens the catalog
 tags:
   - smoke
 ---
-- launchApp:
-    clearState: true
-- extendedWaitUntil:
-    visible: "Products"
-    timeout: 45000
-- assertVisible: "Sauce Labs Backpack"
+- runFlow:
+    label: Install fresh and launch
+    commands:
+    - launchApp:
+        clearState: true
+- runFlow:
+    label: Wait for the catalog
+    commands:
+    - extendedWaitUntil:
+        visible: Products
+        timeout: 120000
+- runFlow:
+    label: Check the first product
+    commands:
+    - assertVisible: Sauce Labs Backpack

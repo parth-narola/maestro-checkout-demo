@@ -3,18 +3,31 @@ name: Shipping form asks for a full name
 tags:
   - checkout
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Add to cart"
-- tapOn: "View cart"
-- tapOn: "Proceed To Checkout"
-- runFlow: subflows/login.yaml
-- extendedWaitUntil:
-    visible: "Enter a shipping address"
-    timeout: 10000
-- scrollUntilVisible:
-    element: "To Payment"
-- tapOn: "To Payment"
-- assertVisible: "Please provide your full name."
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Go to checkout
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Add to cart
+    - tapOn: View cart
+    - tapOn: Proceed To Checkout
+- runFlow:
+    label: Log in as bod@example.com
+    file: subflows/login.yaml
+- runFlow:
+    label: Submit an empty address
+    commands:
+    - extendedWaitUntil:
+        visible: Enter a shipping address
+        timeout: 10000
+    - scrollUntilVisible:
+        element: To Payment
+    - tapOn: To Payment
+- runFlow:
+    label: Check the error
+    commands:
+    - assertVisible: Please provide your full name.

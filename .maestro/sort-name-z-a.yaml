@@ -3,7 +3,15 @@ name: Sort by name, Z to A
 tags:
   - catalog
 ---
-- runFlow: subflows/launch.yaml
-- tapOn: "Shows current sorting order and displays available sorting options"
-- tapOn: "Name - Descending"
-- assertVisible: "Test\\.allTheThings\\(\\) T-Shirt \\(pink\\)"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Sort by name, Z to A
+    commands:
+    - tapOn: Shows current sorting order and displays available sorting options
+    - tapOn: Name - Descending
+- runFlow:
+    label: Check the first product
+    commands:
+    - assertVisible: Test\.allTheThings\(\) T-Shirt \(pink\)

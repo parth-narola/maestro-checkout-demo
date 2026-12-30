@@ -3,14 +3,25 @@ name: Reset app state clears the cart
 tags:
   - menu
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Add to cart"
-- tapOn: "View menu"
-- tapOn: "Reset App State"
-- tapOn: "RESET APP"
-- tapOn: "OK"
-- tapOn: "View cart"
-- assertVisible: "No Items"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Add the backpack
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Add to cart
+- runFlow:
+    label: Reset the app
+    commands:
+    - tapOn: View menu
+    - tapOn: Reset App State
+    - tapOn: RESET APP
+    - tapOn: OK
+- runFlow:
+    label: Check the cart is empty
+    commands:
+    - tapOn: View cart
+    - assertVisible: No Items

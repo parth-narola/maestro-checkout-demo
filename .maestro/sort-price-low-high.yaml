@@ -3,8 +3,16 @@ name: Sort by price, low to high
 tags:
   - catalog
 ---
-- runFlow: subflows/launch.yaml
-- tapOn: "Shows current sorting order and displays available sorting options"
-- tapOn: "Price - Ascending"
-- assertVisible: "Sauce Labs Onesie"
-- assertVisible: "$ 7.99"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Sort by price, low to high
+    commands:
+    - tapOn: Shows current sorting order and displays available sorting options
+    - tapOn: Price - Ascending
+- runFlow:
+    label: Check the first product
+    commands:
+    - assertVisible: Sauce Labs Onesie
+    - assertVisible: $ 7.99

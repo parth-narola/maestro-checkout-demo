@@ -3,15 +3,28 @@ name: Log out after logging in
 tags:
   - login
 ---
-- runFlow: subflows/launch.yaml
-- tapOn: "View menu"
-- tapOn: "Log In"
-- runFlow: subflows/login.yaml
-- tapOn: "View menu"
-- tapOn: "Log Out"
 - runFlow:
-    when:
-      visible: "LOGOUT"
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Open the login screen
     commands:
-      - tapOn: "LOGOUT"
-- assertVisible: "Usernames"
+    - tapOn: View menu
+    - tapOn: Log In
+- runFlow:
+    label: Log in as bod@example.com
+    file: subflows/login.yaml
+- runFlow:
+    label: Log out
+    commands:
+    - tapOn: View menu
+    - tapOn: Log Out
+    - runFlow:
+        when:
+          visible: LOGOUT
+        commands:
+        - tapOn: LOGOUT
+- runFlow:
+    label: Back on the login screen
+    commands:
+    - assertVisible: Usernames

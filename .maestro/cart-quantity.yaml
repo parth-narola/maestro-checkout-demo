@@ -3,12 +3,20 @@ name: Cart total updates with quantity
 tags:
   - cart
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Increase item quantity"
-- tapOn: "Add to cart"
-- tapOn: "View cart"
-- assertVisible: "2 Items"
-- assertVisible: "$ 59.98"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Add two backpacks
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Increase item quantity
+    - tapOn: Add to cart
+- runFlow:
+    label: Check the cart total
+    commands:
+    - tapOn: View cart
+    - assertVisible: 2 Items
+    - assertVisible: $ 59.98

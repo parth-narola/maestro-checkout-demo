@@ -3,20 +3,34 @@ name: Cart holds two different products
 tags:
   - cart
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Add to cart"
-- tapOn: "View menu"
-- tapOn: "Catalog"
-- tapOn: "Shows current sorting order and displays available sorting options"
-- tapOn: "Price - Ascending"
-- assertVisible: "Sauce Labs Onesie"
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Add to cart"
-- tapOn: "View cart"
-- assertVisible: "2 Items"
-- assertVisible: "$ 37.98"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Add the backpack
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Add to cart
+- runFlow:
+    label: Find the cheapest product
+    commands:
+    - tapOn: View menu
+    - tapOn: Catalog
+    - tapOn: Shows current sorting order and displays available sorting options
+    - tapOn: Price - Ascending
+    - assertVisible: Sauce Labs Onesie
+- runFlow:
+    label: Add the onesie
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Add to cart
+- runFlow:
+    label: Check the cart total
+    commands:
+    - tapOn: View cart
+    - assertVisible: 2 Items
+    - assertVisible: $ 37.98

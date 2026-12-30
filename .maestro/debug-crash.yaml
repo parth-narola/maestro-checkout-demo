@@ -3,7 +3,18 @@ name: Debug menu stays open
 tags:
   - menu
 ---
-- runFlow: subflows/launch.yaml
-- tapOn: "View menu"
-- tapOn: "Crash app (debug)"
-- assertVisible: "Products"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Open the menu
+    commands:
+    - tapOn: View menu
+- runFlow:
+    label: Crash the app
+    commands:
+    - tapOn: Crash app (debug)
+- runFlow:
+    label: Catalog is still shown
+    commands:
+    - assertVisible: Products

@@ -4,14 +4,29 @@ tags:
   - checkout
   - smoke
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Add to cart"
-- tapOn: "View cart"
-- assertVisible: "Sauce Labs Backpack"
-- tapOn: "Proceed To Checkout"
-- runFlow: subflows/login.yaml
-- runFlow: subflows/shipping.yaml
-- assertVisible: "Enter a payment method"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Add the backpack
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Add to cart
+- runFlow:
+    label: Review the cart
+    commands:
+    - tapOn: View cart
+    - assertVisible: Sauce Labs Backpack
+    - tapOn: Proceed To Checkout
+- runFlow:
+    label: Log in as bod@example.com
+    file: subflows/login.yaml
+- runFlow:
+    label: Fill in the shipping address
+    file: subflows/shipping.yaml
+- runFlow:
+    label: Payment step opens
+    commands:
+    - assertVisible: Enter a payment method
