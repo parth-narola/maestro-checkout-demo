@@ -3,10 +3,21 @@ name: Rate a product
 tags:
   - catalog
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/start5IV"
-    index: 0
-- assertVisible: "Thank you for submitting your review!"
-- tapOn: "Continue"
-- assertVisible: "Products"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Rate the first product 5 stars
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/start5IV
+        index: 0
+- runFlow:
+    label: Check the thank-you message
+    commands:
+    - assertVisible: Thank you for submitting your review!
+- runFlow:
+    label: Back to the catalog
+    commands:
+    - tapOn: Continue
+    - assertVisible: Products

@@ -3,11 +3,22 @@ name: Remove the only item from the cart
 tags:
   - cart
 ---
-- runFlow: subflows/launch.yaml
-- tapOn:
-    id: "com.saucelabs.mydemoapp.android:id/productIV"
-    index: 0
-- tapOn: "Add to cart"
-- tapOn: "View cart"
-- tapOn: "Remove Item"
-- assertVisible: "No Items"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Add the backpack
+    commands:
+    - tapOn:
+        id: com.saucelabs.mydemoapp.android:id/productIV
+        index: 0
+    - tapOn: Add to cart
+    - tapOn: View cart
+- runFlow:
+    label: Remove it
+    commands:
+    - tapOn: Remove Item
+- runFlow:
+    label: Check the cart is empty
+    commands:
+    - assertVisible: No Items

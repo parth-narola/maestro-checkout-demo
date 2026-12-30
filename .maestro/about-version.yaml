@@ -3,7 +3,15 @@ name: About shows the app version
 tags:
   - menu
 ---
-- runFlow: subflows/launch.yaml
-- tapOn: "View menu"
-- tapOn: "About"
-- assertVisible: "V.2.3.0-build 27"
+- runFlow:
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Open About
+    commands:
+    - tapOn: View menu
+    - tapOn: About
+- runFlow:
+    label: Check the app version
+    commands:
+    - assertVisible: V.2.3.0-build 27

@@ -3,13 +3,27 @@ name: Empty cart sends you back to shopping
 tags:
   - cart
 ---
-- runFlow: subflows/launch.yaml
-- tapOn: "View cart"
 - runFlow:
-    when:
-      visible: "Remove Item"
+    label: Open the app with an empty cart
+    file: subflows/launch.yaml
+- runFlow:
+    label: Open the cart
     commands:
-      - tapOn: "Remove Item"
-- assertVisible: "Oh no! Your cart is empty. Fill it up with swag to complete your purchase."
-- tapOn: "Go Shopping"
-- assertVisible: "Products"
+    - tapOn: View cart
+- runFlow:
+    label: Empty it if needed
+    commands:
+    - runFlow:
+        when:
+          visible: Remove Item
+        commands:
+        - tapOn: Remove Item
+- runFlow:
+    label: Check the empty state
+    commands:
+    - assertVisible: Oh no! Your cart is empty. Fill it up with swag to complete your purchase.
+- runFlow:
+    label: Go back to shopping
+    commands:
+    - tapOn: Go Shopping
+    - assertVisible: Products
