@@ -19,7 +19,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [33, 34]
+        include:
+          - api: 33
+            shard: 1
+          - api: 34
+            shard: 2
     steps:
       - uses: actions/checkout@v4
 
@@ -53,6 +57,7 @@ jobs:
         env:
           TESTDINO_TOKEN: ${{ secrets.TESTDINO_TOKEN }}
           TESTDINO_CI_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          TESTDINO_SHARD: ${{ matrix.shard }}/2
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
